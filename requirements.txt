@@ -1,0 +1,7 @@
+# Pothole Image Processing — Sequential vs. Parallel Benchmark
+# Developed 2024 by Chedi Haj Ahmed
+
+pillow>=10.0
+numpy>=1.24
+pandas>=2.0
+openpyxl>=3.1
