@@ -1,4 +1,4 @@
-# Pothole Image Processing — Sequential vs. Parallel Benchmark
+# Pothole Image Processing — Sequential vs. Parallel Processing Benchmark
 # Developed 2024 by Chedi Haj Ahmed
 
 pillow>=10.0

@@ -1,4 +1,4 @@
-# Pothole Image Processing — Sequential vs. Parallel Benchmark
+# Pothole Image Processing — Sequential vs. Parallel Processing Benchmark
 
 A Python project that measures the real speed-up gained by processing a folder of **613 road pothole photographs** concurrently instead of one-by-one, and visualizes the result in a desktop GUI.
 
@@ -26,11 +26,13 @@ The project was originally developed in **2024** by **Chedi Haj Ahmed** as a pra
 - [Author](#author)
 - [License](#license)
 
+**Sequential vs. Parallel Processing Benchmark** — the same 613-image workload, executed one-by-one and across a thread pool, timed, compared, and exported to a spreadsheet.
+
 ---
 
 ## Why this project exists
 
-Image folders are a classic case where a naive loop leaves performance on the table:
+**Sequential vs. parallel processing** is the central question of this project. Image folders are a classic case where a naive loop leaves performance on the table:
 
 - every image is read from disk, decoded, resized and re-encoded — a mix of **disk I/O** and **native C code**;
 - both of those release the **GIL**, so Python **threads** (not just processes) can genuinely run in parallel;
@@ -118,8 +120,8 @@ The heterogeneous resolution and colour-mode mix is intentional and useful: it e
 
 ```bash
 # clone
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/shady2501/sequential-vs-parallel-processing-benchmark.git
+cd sequential-vs-parallel-processing-benchmark
 
 # create an isolated environment
 python -m venv .venv
@@ -315,7 +317,7 @@ A natural next iteration, in rough priority order:
 
 ## Author
 
-**Chedi Haj Ahmed**
+**Chedi Haj Ahmed** — GitHub: [@shady2501](https://github.com/shady2501)
 
 Developed this project in 2024 to study and demonstrate parallel processing in Python applied to a real image-processing workload.
 
@@ -332,3 +334,7 @@ The Pothole_Image_Data photographs are included for demonstration purposes; if y
 ## Acknowledgements
 
 Original project developed in 2024 as part of a parallel-computing and Python-automation study. Feedback and pull requests are welcome.
+
+---
+
+<sub>Built with Python · Pillow · NumPy · pandas · Tkinter</sub>
