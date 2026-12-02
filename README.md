@@ -4,6 +4,8 @@ A Python project that measures the real speed-up gained by processing a folder o
 
 The project was originally developed in **2024** by **Chedi Haj Ahmed** as a practical exercise in parallel processing (threads), image pipelines with Pillow, Tkinter GUI programming, and structured data reporting with pandas/Excel.
 
+> **The same 613-image workload, executed one-by-one and across a thread pool, timed, compared, and exported to a spreadsheet.**
+
 > **Status:** this is a completed student/portfolio project, published for reference. The core benchmarking logic works and is reproducible (see [Measured results](#measured-results)). Some rough edges documented under [Known issues](#known-issues) are intentionally left as they were in the original 2024 version.
 
 ---
@@ -25,8 +27,7 @@ The project was originally developed in **2024** by **Chedi Haj Ahmed** as a pra
 - [Possible improvements](#possible-improvements)
 - [Author](#author)
 - [License](#license)
-
-**Sequential vs. Parallel Processing Benchmark** — the same 613-image workload, executed one-by-one and across a thread pool, timed, compared, and exported to a spreadsheet.
+- [Acknowledgements](#acknowledgements)
 
 ---
 
@@ -153,6 +154,8 @@ Every script resolves the dataset location from the `image_path` constant near t
 image_path = r"C:\Users\CHEDI\Desktop\resize\Pothole_Image_Data"
 processed_path = os.path.join(image_path, "processed_images")
 ```
+
+> **Heads-up:** this path is hardcoded to the original development machine. On any other machine (or in a fresh clone) it will not exist, and the scripts will create an empty folder and report `0.00 seconds` instead of processing the bundled `Pothole_Image_Data/` folder. See [Known issues](#known-issues) item 1 for the fix.
 
 Then run whichever stage you want:
 
@@ -286,7 +289,7 @@ Both are useful for the same reason: watching the two panels fill at visibly dif
 
 These are properties of the original 2024 code and are listed here for transparency rather than hidden:
 
-1. **Hardcoded absolute paths.** Every script points at a fixed `C:\Users\CHEDI\Desktop\resize\...` location. On a different machine the dataset must be re-pointed manually in each file. The dataset path is currently *not* resolved relative to the script.
+1. **Hardcoded absolute paths.** Every script points at a fixed `C:\Users\CHEDI\Desktop\resize\...` location. On a different machine the dataset must be re-pointed manually in each file. The dataset path is currently *not* resolved relative to the script, so **a fresh clone of this repository processes zero images** and reports `0.00 seconds` — the failure is silent rather than loud. The dataset itself *is* included in this repository under `Pothole_Image_Data/`, so the fix is to point `image_path` at that folder.
 2. **Folder creation happens at import time.** Importing a module creates the `processed_images` directory as a side effect, which is surprising behaviour for a library-style import.
 3. **Tkinter calls from worker threads.** The GUI scripts construct `ImageTk.PhotoImage` objects and update widgets from inside worker threads. Tkinter is not thread-safe, so this can intermittently produce Tcl errors or a crash.
 4. **Canvas items are never cleared.** Each processed image adds a new canvas item without deleting the previous one, so a full run leaves hundreds of stacked images on the canvas.
@@ -298,6 +301,7 @@ These are properties of the original 2024 code and are listed here for transpare
 10. **`hello.py`** is a leftover scratch file from early development and serves no purpose.
 11. **No automated tests.** `test.py` is a pipeline script, not a test suite — it contains no assertions.
 12. **A stale lock file** (`.~lock.image_processing_info.xlsx#`) sits next to the workbook because it was open in an office editor at the time of archiving.
+13. **`test.py` overwrites the committed report.** Running it rewrites `image_processing_info.xlsx` in place with the results of the current run. Because the hardcoded path yields an empty dataset, a fresh clone overwrites the committed 1 228-row report with an empty one. Close the workbook in your spreadsheet editor before running it, and keep a copy if you want to preserve the original.
 
 ---
 
